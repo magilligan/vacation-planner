@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mexico City Family Vacation Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-flag">🇲🇽</span>
+        <h1>CDMX Family Planner</h1>
+      </div>
+      <button class="btn-reset" id="btnReset" title="Reset trip and start over">Reset Trip</button>
+    </div>
+    <!-- Progress Bar -->
+    <nav class="progress-bar" aria-label="Wizard steps">
+      <div class="progress-step" data-step="1">
+        <div class="step-dot">1</div>
+        <span class="step-label">Trip Details</span>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="2">
+        <div class="step-dot">2</div>
+        <span class="step-label">Activities</span>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="3">
+        <div class="step-dot">3</div>
+        <span class="step-label">Restaurants</span>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step" data-step="4">
+        <div class="step-dot">4</div>
+        <span class="step-label">Itinerary</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ===================== STEP 1: ONBOARDING ===================== -->
+    <section class="step" id="step-1" data-step="1">
+      <div class="step-header">
+        <h2>Plan Your Mexico City Trip</h2>
+        <p class="step-subtitle">Tell us about your family and trip so we can personalize your experience.</p>
+      </div>
+
+      <form id="onboarding-form" class="onboarding-form" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="departureDate">Departure Date <span class="required">*</span></label>
+            <input type="date" id="departureDate" name="departureDate" required />
+            <span class="field-error" id="err-departure"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="returnDate">Return Date <span class="required">*</span></label>
+            <input type="date" id="returnDate" name="returnDate" required />
+            <span class="field-error" id="err-return"></span>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label>Neighborhood Preference</label>
+            <div class="radio-group" id="neighborhood-group">
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Polanco" />
+                <span>Polanco</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Roma" />
+                <span>Roma</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Condesa" />
+                <span>Condesa</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Centro Histórico" />
+                <span>Centro Histórico</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Coyoacán" />
+                <span>Coyoacán</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="neighborhood" value="Not sure yet" checked />
+                <span>Not sure yet</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label>Travel Pace <span class="required">*</span></label>
+            <div class="radio-group pace-group" id="pace-group">
+              <label class="radio-card pace-card">
+                <input type="radio" name="pace" value="relaxed" />
+                <div class="pace-info">
+                  <strong>Relaxed</strong>
+                  <span>1–2 activities/day</span>
+                </div>
+              </label>
+              <label class="radio-card pace-card">
+                <input type="radio" name="pace" value="moderate" checked />
+                <div class="pace-info">
+                  <strong>Moderate</strong>
+                  <span>2–3 activities/day</span>
+                </div>
+              </label>
+              <label class="radio-card pace-card">
+                <input type="radio" name="pace" value="active" />
+                <div class="pace-info">
+                  <strong>Active</strong>
+                  <span>3–4 activities/day</span>
+                </div>
+              </label>
+            </div>
+            <span class="field-error" id="err-pace"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="child1Age">Child 1 Age (months) <span class="required">*</span></label>
+            <input type="number" id="child1Age" name="child1Age" min="0" max="216" value="16" required />
+            <span class="age-hint" id="child1AgeHint"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="child2Age">Child 2 Age (months) <span class="required">*</span></label>
+            <input type="number" id="child2Age" name="child2Age" min="0" max="216" value="48" required />
+            <span class="age-hint" id="child2AgeHint"></span>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary btn-lg" id="btnStartExploring">
+            Let's Start Exploring →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== STEP 2: ACTIVITY EXPLORER ===================== -->
+    <section class="step" id="step-2" data-step="2">
+      <div class="step-header">
+        <h2>Activity Explorer</h2>
+        <p class="step-subtitle">Choose the activities that excite your family. Click a card to select it.</p>
+      </div>
+
+      <div class="filter-bar no-print" id="activity-filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Parks &amp; Outdoors">Parks &amp; Outdoors</button>
+        <button class="filter-btn" data-filter="Museums">Museums</button>
+        <button class="filter-btn" data-filter="Markets &amp; Culture">Markets &amp; Culture</button>
+        <button class="filter-btn" data-filter="Day Trips">Day Trips</button>
+        <button class="filter-btn" data-filter="Entertainment">Entertainment</button>
+      </div>
+
+      <div class="card-grid" id="activity-grid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="step-nav no-print">
+        <button class="btn-secondary" id="btnBackToStep1">← Back</button>
+        <button class="btn-primary" id="btnToRestaurants">
+          Next: Restaurants → <span class="selection-count" id="activity-count"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== STEP 3: RESTAURANT FINDER ===================== -->
+    <section class="step" id="step-3" data-step="3">
+      <div class="step-header">
+        <h2>Restaurant Finder</h2>
+        <p class="step-subtitle">Pick places to eat. All restaurants are family-friendly with good options for kids.</p>
+      </div>
+
+      <div class="filter-row no-print">
+        <div class="filter-bar" id="restaurant-neighborhood-filter">
+          <span class="filter-label">Neighborhood:</span>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Polanco">Polanco</button>
+          <button class="filter-btn" data-filter="Roma">Roma</button>
+          <button class="filter-btn" data-filter="Condesa">Condesa</button>
+          <button class="filter-btn" data-filter="Centro Histórico">Centro Histórico</button>
+        </div>
+
+        <div class="filter-bar" id="restaurant-type-filter">
+          <span class="filter-label">Type:</span>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Traditional">Traditional</button>
+          <button class="filter-btn" data-filter="Casual &amp; Market">Casual &amp; Market</button>
+          <button class="filter-btn" data-filter="Desserts &amp; Snacks">Desserts &amp; Snacks</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="restaurant-grid">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="step-nav no-print">
+        <button class="btn-secondary" id="btnBackToStep2">← Back</button>
+        <button class="btn-primary" id="btnBuildItinerary">
+          Build My Itinerary → <span class="selection-count" id="restaurant-count"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== STEP 4: ITINERARY + PACKING LIST ===================== -->
+    <section class="step" id="step-4" data-step="4">
+      <div class="step-header no-print">
+        <h2>Your Family Itinerary</h2>
+        <p class="step-subtitle">Here's your personalized Mexico City adventure.</p>
+      </div>
+
+      <!-- Tab Nav -->
+      <div class="tab-nav no-print">
+        <button class="tab-btn active" data-tab="itinerary">📅 Itinerary</button>
+        <button class="tab-btn" data-tab="packing">🧳 Packing List</button>
+      </div>
+
+      <!-- ITINERARY TAB -->
+      <div class="tab-panel active" id="tab-itinerary">
+        <div class="itinerary-actions no-print">
+          <button class="btn-secondary" id="btnBackToStep3">← Back to Restaurants</button>
+          <button class="btn-outline" id="btnPrint" onclick="window.print()">🖨 Print Itinerary</button>
+        </div>
+
+        <div id="itinerary-content">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <!-- PACKING LIST TAB -->
+      <div class="tab-panel" id="tab-packing">
+        <div class="packing-actions no-print">
+          <button class="btn-outline" id="btnClearPacking">Clear All Checks</button>
+        </div>
+        <div id="packing-content">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer no-print">
+    <p>Built for the Magill family's Mexico City adventure &nbsp;🌮</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
